@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# historique des ventes, 12 fichiers mensuels : régénérable par `uv run python -m src.generate_data`
+data/transactions/*.csv
+results/models/
+# météo observée : seul le résumé est versionné
+results/backtest/scenario2_meteo_observee/*
+!results/backtest/scenario2_meteo_observee/summary.csv
+# semestres rejoués, grain produit : régénérables, lourds
+results/backtest/horizon_long/brut_*.parquet

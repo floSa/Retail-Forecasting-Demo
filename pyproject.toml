@@ -1,0 +1,31 @@
+[project]
+name = "demo-prevision-retail"
+version = "1.0.0"
+description = "Démonstrateur retail : prévision des ventes, promotions, chiffre d'affaires, effectifs et écarts sur données synthétiques"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pandas>=2.3",
+    "numpy>=2.1",
+    "pyarrow>=24.0,<25",      # plafond imposé par streamlit
+    "lightgbm>=4.7",
+    "scikit-learn>=1.9",      # interface LGBMRegressor
+    "holidays>=0.101",        # jours fériés français
+    "requests>=2.34",         # météo, seulement si on régénère les données
+    "streamlit>=1.60",
+    "plotly>=6.9",
+]
+
+[project.optional-dependencies]
+# Moyenne de trois modèles (`--mode ensemble`) : non utilisée par les résultats publiés.
+ensemble = ["xgboost>=3.3", "catboost>=1.2.10"]
+
+[dependency-groups]
+dev = ["pytest>=8", "python-pptx>=1.0", "playwright>=1.50"]
+
+[tool.uv]
+package = false
+default-groups = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

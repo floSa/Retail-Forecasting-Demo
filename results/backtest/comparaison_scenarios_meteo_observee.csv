@@ -1,0 +1,9 @@
+grain,segment,n,WAPE_scenario1,WAPE_scenario2,gain_scenario2_pct
+SKU × magasin × jour,tous jours,87360,0.7075,0.7045,0.4
+SKU × magasin × jour,anomalie température > 3°C,31800,0.7312,0.7145,2.3
+SKU × magasin × jour,anomalie température > 5°C,13560,0.7506,0.7132,5.0
+SKU × magasin × jour,pluie > 6 mm,6960,0.7258,0.6977,3.9
+magasin × jour (pilotage),tous jours,1456,0.1549,0.1434,7.4
+magasin × jour (pilotage),anomalie température > 3°C,530,0.173,0.1454,16.0
+magasin × jour (pilotage),anomalie température > 5°C,226,0.207,0.1469,29.0
+magasin × jour (pilotage),pluie > 6 mm,116,0.1895,0.1344,29.1

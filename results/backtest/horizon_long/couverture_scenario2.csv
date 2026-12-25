@@ -1,0 +1,9 @@
+lecture,usage,couverture,n
+magasin × mois,choix,0.8125,624
+magasin × mois,verification,0.8013,312
+magasin × semestre,choix,0.9519,104
+magasin × semestre,verification,0.9038,52
+réseau × mois,choix,0.7917,48
+réseau × mois,verification,0.75,24
+réseau × semestre,choix,1.0,8
+réseau × semestre,verification,0.5,4

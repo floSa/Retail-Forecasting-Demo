@@ -1,0 +1,51 @@
+feature,gain,importance_pct,libelle,famille
+roll_mean_28,11405225.969100952,74.06,Niveau moyen 28 j,Historique des ventes
+is_open,1482117.423034668,9.62,Magasin ouvert,Calendrier & saisonnalité
+roll_std_28,608202.5112934113,3.95,Variabilité 28 j,Historique des ventes
+open_hours,598094.9578647614,3.88,Heures d'ouverture,Calendrier & saisonnalité
+base_price,177279.00338459015,1.15,Prix catalogue,Prix & promotions
+dow_sin,173948.28012752533,1.13,Cycle hebdomadaire,Calendrier & saisonnalité
+sku_code,149972.1265258789,0.97,Identité du produit,Identité produit & magasin
+roll_mean_7,141986.02901268005,0.92,Niveau moyen 7 j,Historique des ventes
+store_code,78343.82318258286,0.51,Identité du magasin,Identité produit & magasin
+ewma_7,62571.20243835449,0.41,Tendance récente lissée,Historique des ventes
+dow_cos,61055.110896110535,0.4,Cycle hebdomadaire,Calendrier & saisonnalité
+day_of_week,36579.10789489746,0.24,Jour de la semaine,Calendrier & saisonnalité
+is_weekend,36424.81822681427,0.24,Week-end,Calendrier & saisonnalité
+lag_364,32789.13875770569,0.21,Ventes l'an dernier (même jour),Historique des ventes
+temp_anomaly,31925.662707328796,0.21,Anomalie de température,Météo
+rain_mm,28085.82993412018,0.18,Pluie,Météo
+doy_cos,26575.782133102417,0.17,Cycle annuel,Calendrier & saisonnalité
+family_code,23298.385053634644,0.15,Famille de produit,Identité produit & magasin
+rel_price,21487.632926940918,0.14,Prix relatif (vs habituel),Prix & promotions
+brand_type_code,15182.754866600037,0.1,Type de marque,Identité produit & magasin
+surface_m2,13443.517642974854,0.09,Surface du magasin,Identité produit & magasin
+roll_std_7,13623.03137588501,0.09,Variabilité 7 j,Historique des ventes
+promo_discount,13385.704133033752,0.09,Profondeur de remise,Prix & promotions
+days_since_start,11850.291473388672,0.08,Ancienneté dans l'historique,Identité produit & magasin
+doy_sin,11963.741810798645,0.08,Cycle annuel,Calendrier & saisonnalité
+lag_7,12924.21203327179,0.08,Ventes il y a 1 semaine,Historique des ventes
+lag_28,11006.660081863403,0.07,Ventes il y a 4 semaines,Historique des ventes
+lag_14,11479.39394569397,0.07,Ventes il y a 2 semaines,Historique des ventes
+is_promo_mea,9931.57693195343,0.06,Mise en avant,Prix & promotions
+is_post_promo,8727.747230529785,0.06,Contrecoup post-promo,Prix & promotions
+lag_1,9367.219173431396,0.06,Ventes de la veille,Historique des ventes
+week_of_year,9110.920203208923,0.06,Semaine de l'année,Calendrier & saisonnalité
+day_of_month,8033.140855789185,0.05,Jour du mois,Calendrier & saisonnalité
+is_promo_cadeau,7049.5024309158325,0.05,Cadeau à seuil,Prix & promotions
+days_since_holiday,7723.403280258179,0.05,Jours depuis un férié,Calendrier & saisonnalité
+days_until_holiday,7887.79337310791,0.05,Jours avant un férié,Calendrier & saisonnalité
+store_type_code,5433.5745096206665,0.04,Taille de magasin,Identité produit & magasin
+region_code,5991.53767490387,0.04,Région,Identité produit & magasin
+is_exclusive,6550.31388092041,0.04,Exclusivité enseigne,Identité produit & magasin
+is_promo_seuils,5328.232376098633,0.03,Promo à seuil,Prix & promotions
+month,4908.901866912842,0.03,Mois,Calendrier & saisonnalité
+is_online,3501.4634199142456,0.02,Canal Online,Identité produit & magasin
+is_promo_produits,3287.14554977417,0.02,Promo produits,Prix & promotions
+is_private_label,2041.8109130859375,0.01,Marque distributeur,Identité produit & magasin
+is_day_before_holiday,1719.0056009292603,0.01,Veille de férié,Calendrier & saisonnalité
+influence_day,1144.6505613327026,0.01,Jour de la promo influence,Prix & promotions
+is_promo_influence,183.27499866485596,0.0,Promo influence,Prix & promotions
+is_pont,64.6613998413086,0.0,Pont,Calendrier & saisonnalité
+is_holiday,226.2896966934204,0.0,Jour férié,Calendrier & saisonnalité
+is_promo_ouverture,405.18509674072266,0.0,Promo ouverture magasin,Prix & promotions

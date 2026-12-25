@@ -1,0 +1,226 @@
+{
+ "fiabilite_28_jours": {
+  "base": {
+   "modele": {
+    "produit_jour": 0.7074981289272209,
+    "magasin_jour": 0.15492476784735873,
+    "biais": 0.02969496266258287
+   },
+   "moyenne_8_semaines": {
+    "produit_jour": 0.7503292899589536,
+    "magasin_jour": 0.18806285609263004,
+    "biais": -0.023788008740223354
+   },
+   "semaine_precedente": {
+    "produit_jour": 0.937011170332251,
+    "magasin_jour": 0.2589801711286732,
+    "biais": -0.06493904306806342
+   },
+   "an_dernier": {
+    "produit_jour": 0.949912189344279,
+    "magasin_jour": 0.2495354203679879,
+    "biais": -0.019096264983969435
+   }
+  },
+  "meteo": {
+   "modele": {
+    "produit_jour": 0.7188129823682236,
+    "magasin_jour": 0.16983258831731854,
+    "biais": 0.07409451994612426
+   },
+   "moyenne_8_semaines": {
+    "produit_jour": 0.7503292899589536,
+    "magasin_jour": 0.18806285609263004,
+    "biais": -0.023788008740223354
+   },
+   "semaine_precedente": {
+    "produit_jour": 0.937011170332251,
+    "magasin_jour": 0.2589801711286732,
+    "biais": -0.06493904306806342
+   },
+   "an_dernier": {
+    "produit_jour": 0.949912189344279,
+    "magasin_jour": 0.2495354203679879,
+    "biais": -0.019096264983969435
+   }
+  },
+  "meteo_parfaite": {
+   "modele": {
+    "produit_jour": 0.7044885045689883,
+    "magasin_jour": 0.14338795333614993,
+    "biais": 0.02869828585397549
+   },
+   "moyenne_8_semaines": {
+    "produit_jour": 0.7503292899589536,
+    "magasin_jour": 0.18806285609263004,
+    "biais": -0.023788008740223354
+   },
+   "semaine_precedente": {
+    "produit_jour": 0.937011170332251,
+    "magasin_jour": 0.2589801711286732,
+    "biais": -0.06493904306806342
+   },
+   "an_dernier": {
+    "produit_jour": 0.949912189344279,
+    "magasin_jour": 0.2495354203679879,
+    "biais": -0.019096264983969435
+   }
+  }
+ },
+ "six_mois": {
+  "fenetres": [
+   {
+    "debut": "2025-06-28",
+    "fin": "2025-12-28",
+    "avant": 0.10021,
+    "apres": 0.01341,
+    "an_dernier": -0.03522
+   },
+   {
+    "debut": "2025-07-01",
+    "fin": "2025-12-31",
+    "avant": -0.0509,
+    "apres": -0.00556,
+    "an_dernier": -0.03871
+   },
+   {
+    "debut": "2025-12-29",
+    "fin": "2026-06-30",
+    "avant": 0.16585,
+    "apres": 0.04076,
+    "an_dernier": -0.00641
+   },
+   {
+    "debut": "2026-01-01",
+    "fin": "2026-06-30",
+    "avant": 0.06889,
+    "apres": 0.03798,
+    "an_dernier": -0.00284
+   }
+  ],
+  "ecart_reseau_moyen": {
+   "avant": 0.09646,
+   "apres": 0.02443,
+   "an_dernier": 0.0208
+  },
+  "erreur_magasin_semestre": {
+   "avant": 0.09888,
+   "apres": 0.03265,
+   "an_dernier": 0.04879
+  },
+  "erreur_magasin_mois": {
+   "avant": 0.10409,
+   "apres": 0.05708,
+   "an_dernier": 0.07437
+  },
+  "couverture": {
+   "magasin × mois": 0.7853,
+   "magasin × semestre": 0.9038,
+   "réseau × mois": 0.75,
+   "réseau × semestre": 0.5
+  }
+ },
+ "six_mois_meteo": {
+  "fenetres": [
+   {
+    "debut": "2025-06-28",
+    "fin": "2025-12-28",
+    "avant": 0.11369,
+    "apres": 0.01575,
+    "an_dernier": -0.03522
+   },
+   {
+    "debut": "2025-07-01",
+    "fin": "2025-12-31",
+    "avant": 0.09595,
+    "apres": 0.0101,
+    "an_dernier": -0.03871
+   },
+   {
+    "debut": "2025-12-29",
+    "fin": "2026-06-30",
+    "avant": 0.12187,
+    "apres": 0.04523,
+    "an_dernier": -0.00641
+   },
+   {
+    "debut": "2026-01-01",
+    "fin": "2026-06-30",
+    "avant": 0.14367,
+    "apres": 0.04603,
+    "an_dernier": -0.00284
+   }
+  ],
+  "ecart_reseau_moyen": {
+   "avant": 0.11879,
+   "apres": 0.02928,
+   "an_dernier": 0.0208
+  },
+  "erreur_magasin_semestre": {
+   "avant": 0.11879,
+   "apres": 0.03748,
+   "an_dernier": 0.04879
+  },
+  "erreur_magasin_mois": {
+   "avant": 0.12184,
+   "apres": 0.05961,
+   "an_dernier": 0.07437
+  },
+  "couverture": {
+   "magasin × mois": 0.8013,
+   "magasin × semestre": 0.9038,
+   "réseau × mois": 0.75,
+   "réseau × semestre": 0.5
+  }
+ },
+ "atterrissage": {
+  "scenario1": {
+   "realise": 5090234.0,
+   "prevu": 5397406.224568175,
+   "total": 10487640.224568175,
+   "prevu_bas": 5217518.51610841,
+   "prevu_haut": 5603503.850333886,
+   "an_dernier": 10186670.0,
+   "s2_an_dernier": 5239654.5,
+   "prevu_modele_seul": 5242313.159737934
+  },
+  "scenario2": {
+   "realise": 5090234.0,
+   "prevu": 5482532.98883271,
+   "total": 10572766.98883271,
+   "prevu_bas": 5297055.098402026,
+   "prevu_haut": 5683055.796072954,
+   "an_dernier": 10186670.0,
+   "s2_an_dernier": 5239654.5,
+   "prevu_modele_seul": 6041289.255406467
+  }
+ },
+ "personnel": {
+  "etp_reseau": 49.47
+ },
+ "panier_moyen": 39.36152224389748,
+ "ecarts": {
+  "ca_prev": 3329613.117934026,
+  "ca_reel": 3232835.5631144047,
+  "ecart_total": -96777.5548196211,
+  "effet_prix": 0.0,
+  "effet_volume": -95985.70426673412,
+  "effet_mix": -791.8505528869678
+ },
+ "poids_familles": {
+  "Historique des ventes": 79.92,
+  "Calendrier & saisonnalité": 16.01,
+  "Identité produit & magasin": 2.05,
+  "Prix & promotions": 1.61,
+  "Météo": 0.39
+ },
+ "donnees": {
+  "lignes": 1363726,
+  "magasins": 12,
+  "produits": 60,
+  "familles": 8,
+  "campagnes": 56,
+  "part_rupture": 0.01098607784848276,
+  "part_zero": 0.45714315045690995
+ }
+}
