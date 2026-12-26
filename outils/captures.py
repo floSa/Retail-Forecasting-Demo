@@ -1,5 +1,6 @@
 """Captures d'écran des 8 pages, pour la documentation.
 
+Une fois, installer le navigateur : uv run --group dev playwright install chromium
 Lancer l'application, puis :
     uv run --group dev python outils/captures.py [http://localhost:8501]
 La variable CHROMIUM peut donner le chemin d'un navigateur déjà installé.
