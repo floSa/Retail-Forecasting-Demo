@@ -2,7 +2,8 @@
 Génération du jeu de données SYNTHÉTIQUE : une enseigne fictive.
 
 Aucune donnée réelle : tout est simulé (cf. data/README.md).
-Seule la météo des villes est réelle (Open-Meteo, figée à la génération).
+Seule la météo des villes est réelle (Open-Meteo, téléchargée une fois puis relue
+dans data/referentiel/weather.csv).
 
 Grain natif : magasin × SKU × jour, sur 5 ans (2021-07-01 -> 2026-06-30),
 12 magasins physiques (villes françaises réelles, taille ville -> taille
@@ -16,7 +17,7 @@ tendance par magasin (Online en forte croissance), inflation des prix,
 les ventes, lancements de produits en cours d'historique (cold start).
 
 Usage :
-    python -m src.generate_data [--synthetic-weather]
+    python -m src.generate_data [--refresh-weather | --synthetic-weather]
 """
 from __future__ import annotations
 
@@ -725,7 +726,7 @@ def run_checks(sales, traffic, hourly, products, promos, scope, wx) -> str:
 # --------------------------------------------------------------------------- #
 # Orchestration
 # --------------------------------------------------------------------------- #
-def main(synthetic_weather: bool = False):
+def main(synthetic_weather: bool = False, refresh_weather: bool = False):
     rng = np.random.default_rng(config.SEED)
     config.DATA_REF.mkdir(parents=True, exist_ok=True)
     config.DATA_TRX.mkdir(parents=True, exist_ok=True)
@@ -739,12 +740,17 @@ def main(synthetic_weather: bool = False):
     inflation = build_inflation()
 
     print("2/5 Météo des villes…")
+    stored = config.DATA_REF / "weather.csv"
     if synthetic_weather:
         import src.weather as W
         _orig = W._fetch_city_open_meteo
         W._fetch_city_open_meteo = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("forcé --synthetic-weather"))
         wx = build_weather(rng)
         W._fetch_city_open_meteo = _orig
+    elif stored.exists() and not refresh_weather:
+        print(f"  météo relue dans {stored.name} (--refresh-weather pour la redemander)")
+        cols = ["date", "store_id", "temp_mean_c", "rain_mm", "source"]
+        wx = pd.read_csv(stored, parse_dates=["date"])[cols]
     else:
         wx = build_weather(rng)
     wx = add_climatology_anomaly(wx)
@@ -774,7 +780,11 @@ def main(synthetic_weather: bool = False):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--synthetic-weather", action="store_true",
-                    help="force le repli météo synthétique (pas d'appel Open-Meteo)")
+    meteo = ap.add_mutually_exclusive_group()
+    meteo.add_argument("--refresh-weather", action="store_true",
+                       help="redemande la météo à Open-Meteo au lieu de relire le fichier stocké")
+    meteo.add_argument("--synthetic-weather", action="store_true",
+                       help="force le repli météo synthétique (pas d'appel Open-Meteo)")
     args = ap.parse_args()
-    sys.exit(main(synthetic_weather=args.synthetic_weather))
+    sys.exit(main(synthetic_weather=args.synthetic_weather,
+                  refresh_weather=args.refresh_weather))

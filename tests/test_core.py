@@ -503,6 +503,48 @@ def test_toutes_les_pages_s_ouvrent():
     print("  [ok] les 8 pages s'ouvrent (réseau, magasin, Online, deux scénarios)")
 
 
+def test_donnees_refaites_identiques_sans_reseau():
+    """Le générateur relit la météo stockée et retrouve les données fournies."""
+    import shutil
+    import tempfile
+    from pathlib import Path
+
+    from src import generate_data as g
+
+    fournis, resultats = config.DATA_REF.parent, config.RESULTS_DIR
+    avant = (config.DATA_REF, config.DATA_TRX, config.RESULTS_DIR, g.build_weather)
+
+    def telechargement(rng):
+        raise ConnectionError("météo redemandée")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        (tmp / "referentiel").mkdir()
+        shutil.copy(config.DATA_REF / "weather.csv", tmp / "referentiel")
+        config.DATA_REF, config.DATA_TRX = tmp / "referentiel", tmp / "transactions"
+        config.RESULTS_DIR, g.build_weather = tmp / "results", telechargement
+        try:
+            try:
+                g.main(refresh_weather=True)
+                raise AssertionError("--refresh-weather n'a pas redemandé la météo")
+            except ConnectionError:
+                pass
+            g.main()
+        finally:
+            config.DATA_REF, config.DATA_TRX, config.RESULTS_DIR, g.build_weather = avant
+        textes = sorted((fournis / "referentiel").glob("*.csv"))
+        tables = sorted((fournis / "transactions").glob("*.parquet"))
+        assert len(textes) == 7 and len(tables) == 3
+        for f in textes:
+            assert (tmp / "referentiel" / f.name).read_text("utf-8") == f.read_text("utf-8"), f.name
+        for f in tables:
+            pd.testing.assert_frame_equal(pd.read_parquet(tmp / "transactions" / f.name),
+                                          pd.read_parquet(f), check_exact=True)
+        rapport = "data_quality_report.txt"
+        assert (tmp / "results" / rapport).read_text("utf-8") == (resultats / rapport).read_text("utf-8")
+    print("  [ok] données refaites sans réseau, identiques aux données fournies")
+
+
 # --------------------------------------------------------------------------- #
 def _main():
     tests = [f for n, f in globals().items() if n.startswith("test_")]

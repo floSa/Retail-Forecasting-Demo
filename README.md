@@ -116,5 +116,5 @@ uv run python main.py --skip-data   # refait les résultats à partir des donné
 - LightGBM a besoin d'OpenMP. Il manque sur macOS (`brew install libomp`) et sur un Linux minimal
   (`apt install libgomp1`). L'application, elle, n'en a pas besoin.
 - Les chiffres affichés ici se retrouvent. Les fichiers détaillés peuvent différer très légèrement.
-- Sans `--skip-data`, les données sont refabriquées et la météo est de nouveau demandée à Open-Meteo. Ses
-  valeurs ont un peu changé depuis le premier téléchargement : les ventes et les résultats changent alors.
+- Sans `--skip-data`, les données sont d'abord refabriquées. La météo est relue dans
+  `data/referentiel/weather.csv` : on retrouve les données fournies, sans connexion.

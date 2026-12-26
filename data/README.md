@@ -56,9 +56,17 @@ Le modèle ne connaît pas ces règles. Il doit les retrouver.
 uv run python -m src.generate_data
 ```
 
-Cette commande redemande aussi la météo à Open-Meteo. Les valeurs renvoyées ont un peu changé depuis le premier
-téléchargement : les fichiers fournis sont alors remplacés par des données légèrement différentes.
-Pour les retrouver : `git checkout data results`.
+La météo est relue dans `referentiel/weather.csv`, sans connexion : les données refaites sont les mêmes que celles
+fournies. Git voit pourtant les `.parquet` modifiés : ils notent les versions de pandas et pyarrow, le contenu est le même.
+
+Pour redemander la météo à Open-Meteo :
+
+```bash
+uv run python -m src.generate_data --refresh-weather
+```
+
+Les valeurs renvoyées ont un peu changé depuis le premier téléchargement : les fichiers fournis sont alors
+remplacés par des données légèrement différentes. Pour les retrouver : `git checkout data results`.
 
 Treize contrôles s'exécutent à chaque fois (sommes par heure et par jour, prix positifs, etc.). Leur résultat est
 dans `results/data_quality_report.txt`.
