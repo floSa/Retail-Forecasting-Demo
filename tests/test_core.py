@@ -230,7 +230,7 @@ def test_regles_simples():
     from src.baselines import same_day_last_year, same_weekday_mean
     dates = pd.date_range("2025-01-01", "2026-03-31")
     h = pd.DataFrame({"store_id": "S01", "sku_id": "K", "date": dates,
-                      "quantity": dates.dayofweek.astype(float)})
+                      "quantity": dates.day_of_week.astype(float)})
     cut = pd.Timestamp("2026-03-03")
     ev = h[h.date > cut]
     for f in (same_weekday_mean, same_day_last_year):
@@ -287,7 +287,7 @@ def test_etp_jours_feries():
     from src.etp import compute_etp
     days = pd.date_range("2026-04-06", "2026-06-28")
     rows = [("S01", d, h, 100.0, 5) for d in days
-            for h in (range(9, 13) if d.dayofweek == 6 else range(9, 20))]
+            for h in (range(9, 13) if d.day_of_week == 6 else range(9, 20))]
     hourly = pd.DataFrame(rows, columns=["store_id", "date", "hour", "ca", "nb_tickets"])
     stores = pd.DataFrame({"store_id": ["S01"], "is_online": [0]})
     casc = pd.DataFrame({"store_id": "S01", "ca_net": 1.0, "transactions": 1.0,

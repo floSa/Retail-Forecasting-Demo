@@ -51,7 +51,7 @@ def _fetch_city_open_meteo(lat: float, lon: float, start: str, end: str) -> pd.D
 def _synthetic_city(lat: float, lon: float, dates: pd.DatetimeIndex,
                     rng: np.random.Generator) -> pd.DataFrame:
     """Repli synthétique : climat plausible piloté par la latitude (nord = plus froid)."""
-    doy = dates.dayofyear.values.astype(float)
+    doy = dates.day_of_year.values.astype(float)
     # Moyenne annuelle ~17°C à Marseille (43°N), ~12°C à Paris (49°N)
     t_mean = 17.0 - 0.85 * (lat - 43.3)
     amplitude = 8.0 + 0.3 * (lat - 43.3)          # continentalité grossière
@@ -98,7 +98,7 @@ def build_weather(rng: np.random.Generator) -> pd.DataFrame:
         # L'archive peut s'arrêter quelques jours avant HIST_END : on complète
         # (et on étend jusqu'à FORECAST_END) par la climatologie jour-de-l'année.
         df = df.dropna(subset=["temp_mean_c"])
-        clim = (df.assign(doy=df["date"].dt.dayofyear)
+        clim = (df.assign(doy=df["date"].dt.day_of_year)
                   .groupby("doy")[["temp_mean_c", "rain_mm"]].mean())
         # lissage circulaire à 15 jours de la climatologie
         clim = pd.concat([clim.tail(15), clim, clim.head(15)]).rolling(15, center=True).mean().iloc[15:-15]
@@ -106,8 +106,8 @@ def build_weather(rng: np.random.Generator) -> pd.DataFrame:
         if len(missing):
             fill = pd.DataFrame({
                 "date": missing,
-                "temp_mean_c": clim["temp_mean_c"].reindex(missing.dayofyear).values.round(1),
-                "rain_mm": clim["rain_mm"].reindex(missing.dayofyear).values.round(1),
+                "temp_mean_c": clim["temp_mean_c"].reindex(missing.day_of_year).values.round(1),
+                "rain_mm": clim["rain_mm"].reindex(missing.day_of_year).values.round(1),
                 "source": "climatologie",
             })
             df = pd.concat([df, fill], ignore_index=True).sort_values("date")
@@ -143,7 +143,7 @@ def add_climatology_anomaly(wx: pd.DataFrame) -> pd.DataFrame:
     normal (canicule, vague de froid).
     """
     wx = wx.copy()
-    wx["doy"] = wx["date"].dt.dayofyear
+    wx["doy"] = wx["date"].dt.day_of_year
     clim = (wx[wx["source"] != "climatologie"]
             .groupby(["store_id", "doy"])["temp_mean_c"].mean()
             .rename("temp_clim"))
@@ -165,13 +165,13 @@ def mask_future_weather(panel: pd.DataFrame, cut: pd.Timestamp) -> pd.DataFrame:
     out = panel.copy()
     fut = out["date"] > cut
     past = panel.loc[~fut, ["store_id", "date", "rain_mm"]].drop_duplicates(["store_id", "date"])
-    clim = (past.assign(doy=past["date"].dt.dayofyear)
+    clim = (past.assign(doy=past["date"].dt.day_of_year)
             .pivot_table(index="doy", columns="store_id", values="rain_mm")
             .reindex(range(1, 367)).ffill())
     clim = (pd.concat([clim.tail(15), clim, clim.head(15)])
             .rolling(15, center=True).mean().iloc[15:-15])
     rain = clim.stack().rename("rain_mm")
-    key = pd.MultiIndex.from_arrays([out.loc[fut, "date"].dt.dayofyear, out.loc[fut, "store_id"]])
+    key = pd.MultiIndex.from_arrays([out.loc[fut, "date"].dt.day_of_year, out.loc[fut, "store_id"]])
     out.loc[fut, "rain_mm"] = rain.reindex(key).to_numpy().round(1)
     out.loc[fut, "temp_anomaly"] = 0.0
     return out

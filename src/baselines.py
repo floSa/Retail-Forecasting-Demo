@@ -42,9 +42,9 @@ def same_weekday_mean(df_hist: pd.DataFrame, df_eval: pd.DataFrame, cutoff: pd.T
                       n_weeks: int = 8, target: str = "quantity") -> np.ndarray:
     """Règle simple : moyenne des `n_weeks` derniers mêmes jours de semaine connus."""
     recent = df_hist[df_hist["date"] > cutoff - pd.Timedelta(weeks=n_weeks)]
-    prof = recent.groupby(KEYS + [recent["date"].dt.dayofweek.rename("dow")],
+    prof = recent.groupby(KEYS + [recent["date"].dt.day_of_week.rename("dow")],
                           observed=True)[target].mean()
-    key = pd.MultiIndex.from_arrays([df_eval[k] for k in KEYS] + [df_eval["date"].dt.dayofweek])
+    key = pd.MultiIndex.from_arrays([df_eval[k] for k in KEYS] + [df_eval["date"].dt.day_of_week])
     return prof.reindex(key).fillna(0.0).to_numpy(dtype=float)
 
 

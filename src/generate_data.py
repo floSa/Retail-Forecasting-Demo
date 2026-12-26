@@ -334,7 +334,7 @@ def generate_facts(stores, hours, products, promos, scope, inflation, wx,
     store_of_series = np.repeat(np.arange(n_stores), n_skus)
     sku_of_series = np.tile(np.arange(n_skus), n_stores)
 
-    dow = dates.dayofweek.values
+    dow = dates.day_of_week.values
     month_idx = dates.month.values - 1
 
     # --- facteur magasin (taille) et canal ---
@@ -544,7 +544,7 @@ def generate_facts(stores, hours, products, promos, scope, inflation, wx,
     # --- trafic (tickets/commandes) par magasin × jour ---
     qty_store_day = np.zeros((n_stores, D))
     np.add.at(qty_store_day, store_of_series, qty_obs * launched)
-    doy = dates.dayofyear.values
+    doy = dates.day_of_year.values
     pa_base = np.array([PA_BASE["online"] if o else PA_BASE[t]
                         for o, t in zip(is_online_store, stores.store_type)])
     pa_day = (pa_base[:, None]
@@ -577,7 +577,7 @@ def build_hourly(stores, hours, dates, ca_store_day, tickets,
     l'ONLINE. Sommes horaires == totaux journaliers (contrôlé).
     """
     D = len(dates)
-    dow = dates.dayofweek.values
+    dow = dates.day_of_week.values
     hh = np.arange(24)
     store_ids = stores.store_id.tolist()
     frames = []

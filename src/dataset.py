@@ -72,15 +72,15 @@ def load_tables() -> dict:
 # --------------------------------------------------------------------------- #
 def build_calendar(dates: pd.DatetimeIndex) -> pd.DataFrame:
     df = pd.DataFrame({"date": dates})
-    df["day_of_week"] = dates.dayofweek
+    df["day_of_week"] = dates.day_of_week
     df["day_of_month"] = dates.day
     df["month"] = dates.month
     df["week_of_year"] = dates.isocalendar().week.astype(int).values
-    df["is_weekend"] = (dates.dayofweek >= 5).astype(np.int8)
-    df["dow_sin"] = np.sin(2 * np.pi * dates.dayofweek / 7)
-    df["dow_cos"] = np.cos(2 * np.pi * dates.dayofweek / 7)
-    df["doy_sin"] = np.sin(2 * np.pi * dates.dayofyear / 365.25)
-    df["doy_cos"] = np.cos(2 * np.pi * dates.dayofyear / 365.25)
+    df["is_weekend"] = (dates.day_of_week >= 5).astype(np.int8)
+    df["dow_sin"] = np.sin(2 * np.pi * dates.day_of_week / 7)
+    df["dow_cos"] = np.cos(2 * np.pi * dates.day_of_week / 7)
+    df["doy_sin"] = np.sin(2 * np.pi * dates.day_of_year / 365.25)
+    df["doy_cos"] = np.cos(2 * np.pi * dates.day_of_year / 365.25)
 
     # fériés lus sur une période plus large que `dates` : sinon, près des bords,
     # le prochain (ou dernier) férié est inconnu et les comptes à rebours tombent à 0
@@ -94,7 +94,7 @@ def build_calendar(dates: pd.DatetimeIndex) -> pd.DataFrame:
     df["is_holiday"] = is_hol.astype(np.int8)
     df["is_day_before_holiday"] = (veille_hol & ~is_hol).astype(np.int8)
     # ponts : lundi avec mardi férié, vendredi avec jeudi férié
-    dow = dates.dayofweek.values
+    dow = dates.day_of_week.values
     df["is_pont"] = (((dow == 0) & veille_hol) | ((dow == 4) & lendemain_hol)).astype(np.int8)
     # comptes à rebours vers/depuis le férié le plus proche, plafonnés à 60 jours
     hol_idx = np.flatnonzero(hol_large)
@@ -117,7 +117,7 @@ def build_open_hours(stores: pd.DataFrame, hours: pd.DataFrame,
     is_hol = np.array([d.date() in fr for d in dates])
     full_close = np.array([(d.month, d.day) in FULL_CLOSE_DAYS for d in dates])
     other_hol = is_hol & ~full_close
-    dow = dates.dayofweek.values
+    dow = dates.day_of_week.values
 
     frames = []
     for _, s in stores.iterrows():

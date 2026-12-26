@@ -47,7 +47,7 @@ def hourly_profiles(hourly_hist: pd.DataFrame, n_weeks: int = 12) -> pd.DataFram
     h = hourly_hist[hourly_hist["date"] > cutoff].copy()
     # un férié ouvre aux heures du dimanche : il fausserait le profil du jour de semaine
     h = h[~h["date"].isin(_holidays(h["date"]))]
-    h["day_of_week"] = h["date"].dt.dayofweek
+    h["day_of_week"] = h["date"].dt.day_of_week
     prof = (h.groupby(["store_id", "day_of_week", "hour"], observed=True)
             .agg(ca=("ca", "mean"), tickets=("nb_tickets", "mean")).reset_index())
     tot = prof.groupby(["store_id", "day_of_week"], observed=True)[["ca", "tickets"]].transform("sum")
@@ -78,7 +78,7 @@ def compute_etp(cascade_daily: pd.DataFrame, hourly_hist: pd.DataFrame,
     # fermetures totales : personne à prévoir ; autres fériés : horaires du dimanche
     closed = [(m, d) in FULL_CLOSE_DAYS for m, d in zip(daily["date"].dt.month, daily["date"].dt.day)]
     daily = daily[~np.array(closed, dtype=bool)].copy()
-    daily["day_of_week"] = daily["date"].dt.dayofweek
+    daily["day_of_week"] = daily["date"].dt.day_of_week
     daily.loc[daily["date"].isin(_holidays(daily["date"])), "day_of_week"] = 6
 
     prof = hourly_profiles(hourly_hist)

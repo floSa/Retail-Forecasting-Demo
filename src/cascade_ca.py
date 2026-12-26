@@ -53,7 +53,7 @@ def project_pa(sales_hist: pd.DataFrame, traffic_hist: pd.DataFrame,
     m = m[m.nb_tickets > 0]
     cutoff = m["date"].max() - pd.Timedelta(weeks=n_weeks)
     recent = m[m["date"] > cutoff].copy()
-    recent["day_of_week"] = recent["date"].dt.dayofweek
+    recent["day_of_week"] = recent["date"].dt.day_of_week
     recent["pa"] = recent["quantity"] / recent["nb_tickets"]
     pa = (recent.groupby(["store_id", "day_of_week"], observed=True)["pa"]
           .mean().rename("pa_proj").reset_index())
@@ -77,7 +77,7 @@ def cascade(forecast_daily: pd.DataFrame, sales_hist: pd.DataFrame,
            .agg(volume=("quantity_pred", "sum"), ca_modele=("ca_pred", "sum"))
            .reset_index())
     agg["pv"] = np.where(agg.volume > 0, agg.ca_modele / agg.volume, 0.0)
-    agg["day_of_week"] = agg["date"].dt.dayofweek
+    agg["day_of_week"] = agg["date"].dt.day_of_week
 
     pa, store_mean = project_pa(sales_hist, traffic_hist)
     agg = agg.merge(pa, on=["store_id", "day_of_week"], how="left")
