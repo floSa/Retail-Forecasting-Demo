@@ -139,7 +139,6 @@ t.text_frame.paragraphs[0].font.size, t.text_frame.paragraphs[0].font.color.rgb 
 sl.shapes[1].top = Inches(3.55)
 texte(sl, 0.6, 3.8, 11, 1, "Chiffre d'affaires, promotions, personnel et atterrissage de l'année", 22, couleur=BLANC)
 texte(sl, 0.6, 4.7, 11, 0.6, "Démonstrateur. Enseigne fictive, données entièrement synthétiques.", 18, True, BLANC)
-texte(sl, 0.6, 6.2, 11, 0.5, "AOSIS Consulting", 14, couleur=BLANC)
 
 # 2 — Problème
 sl = page("Fin juin : quatre questions, trop de combinaisons",
@@ -263,7 +262,7 @@ for i, (q, d) in enumerate([
     texte(sl, 1.8, y + 0.53, 10.5, 0.4, d, 16, couleur=GRIS)
 
 m = prs.core_properties
-m.title, m.author, m.last_modified_by = "Prévision des ventes d'un réseau de magasins", "AOSIS Consulting", ""
+m.title, m.author, m.last_modified_by = "Prévision des ventes d'un réseau de magasins", "floSa", ""
 m.subject, m.keywords, m.comments = "Démonstrateur, enseigne fictive", "", "Données entièrement synthétiques"
 prs.save(RACINE / "docs" / "presentation.pptx")
 print("docs/presentation.pptx écrit")

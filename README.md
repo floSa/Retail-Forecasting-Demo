@@ -118,5 +118,3 @@ uv run python main.py --skip-data   # refait les résultats à partir des donné
 - Les chiffres affichés ici se retrouvent. Les fichiers détaillés peuvent différer très légèrement.
 - Sans `--skip-data`, les données sont refabriquées et la météo est de nouveau demandée à Open-Meteo. Ses
   valeurs ont un peu changé depuis le premier téléchargement : les ventes et les résultats changent alors.
-
-Réalisation : AOSIS Consulting.
