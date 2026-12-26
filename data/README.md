@@ -2,7 +2,7 @@
 
 > **Données entièrement synthétiques, enseigne fictive.** Aucun chiffre ne vient d'un vrai commerçant.
 
-Tout est fabriqué par `src/generate_data.py`, avec un tirage fixe : on retrouve toujours les mêmes données.
+Tout est fabriqué par `src/generate_data.py`, avec un tirage fixe : à météo égale, on retrouve les mêmes données.
 
 **Une exception : la météo.** `referentiel/weather.csv` contient la météo passée des 12 villes, fournie par
 [Open-Meteo](https://open-meteo.com/) (licence CC BY 4.0). Elle a été téléchargée une fois. L'application ne se
@@ -55,6 +55,10 @@ Le modèle ne connaît pas ces règles. Il doit les retrouver.
 ```bash
 uv run python -m src.generate_data
 ```
+
+Cette commande redemande aussi la météo à Open-Meteo. Les valeurs renvoyées ont un peu changé depuis le premier
+téléchargement : les fichiers fournis sont alors remplacés par des données légèrement différentes.
+Pour les retrouver : `git checkout data results`.
 
 Treize contrôles s'exécutent à chaque fois (sommes par heure et par jour, prix positifs, etc.). Leur résultat est
 dans `results/data_quality_report.txt`.

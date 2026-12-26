@@ -47,7 +47,7 @@ fourchette va de 10,31 à 10,69. »
 
 **Montrer** l'effectif par magasin, puis le profil par heure. Changer les ventes par heure de vendeur.
 
-**Dire** : « Les ventes deviennent un effectif, environ 49 temps pleins pour le réseau. Les normes sont des
+**Dire** : « les ventes deviennent un effectif, un peu moins de 50 temps pleins pour le réseau. Les normes sont des
 hypothèses : ce sont les vôtres qu'il faudrait mettre. »
 
 ### 6. Écarts prévu / réel — 30 secondes
